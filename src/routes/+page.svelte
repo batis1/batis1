@@ -165,7 +165,7 @@ const publications = [
 <h1>{profile.name}</h1>
 <img src={portrait} alt={profile.name} width="400" height="500" fetchpriority="high" />
 <p class="lead">I study how the layout and indexing of compressed logs can speed up exact queries for debugging distributed systems.</p>
-<p class="role">{profile.subtitle}<br />{profile.location}</p>
+<p class="role">{profile.subtitle}<br />{profile.location}<span>Outside research, I enjoy soccer, swimming, photography and going to the gym.</span></p>
 <p class="contacts"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.scholar}>Google Scholar</a><a href={profile.github}>GitHub</a><a href={profile.x}>X @m__batis</a><a class="cv" href={profile.cv}>CV PDF</a></p>
 </header>
 
@@ -175,17 +175,11 @@ const publications = [
 <div>
 <h3>ECO: Event Count Optimizer for Compressed Log Archives</h3>
 <p class="year">Independent project, 2026</p>
-<p>A small study of when a count query can skip compressed log archives. I built a Python optimizer for <span class="nb">CLP-S</span> that uses per-event statistics to decide which archives to read.</p>
-<p>On 240 queries across six held-out Loghub systems, total query time fell by 52.7% compared with the native <span class="nb">CLP-S</span> CLI, excluding index construction. The index alone answered 96 of the queries. All 6,000 timed runs returned exact counts.</p>
 <p class="contacts"><a href="https://log-eco.vercel.app/">Project website</a><a href="https://github.com/batis1/ECO">Source code</a></p>
 </div>
 <div>
-<h3>What limited the gains</h3>
-<ul class="rows limits">
-<li>Choosing a strategy for each query saved only 1.5% over a fixed strategy that used the same index.</li>
-<li>In a separate test with a Rust streaming reducer, a field check skipped 68 of 72 ordered archives and ran 12.6× faster. Mixing the same records cut the speedup to 1.05×.</li>
-<li>I tested six strategies in the C++ archive reader on 37.3 million records. Adaptive routing showed no consistent advantage over fixed two-level blocking.</li>
-</ul>
+<p>A small study of when a count query can skip compressed log archives. I built a Python optimizer for <span class="nb">CLP-S</span> that uses per-event statistics to decide which archives to read. On 240 queries across six held-out Loghub systems, total query time fell by 52.7% compared with the native <span class="nb">CLP-S</span> CLI, excluding index construction.</p>
+<p>In a separate test with a Rust streaming reducer, checking a field first made queries 12.6× faster on ordered logs, but only 1.05× faster when the same records were mixed. I also compared six strategies in the C++ archive reader on 37.3 million records, where adaptive routing showed no consistent advantage.</p>
 </div>
 </div>
 </div></section>
@@ -254,19 +248,18 @@ h1 { grid-area: name; margin-top: -.12em; font-size: clamp(36px, 3.9vw, 48px); l
 .hero img { grid-area: photo; width: 100%; }
 .lead { grid-area: lead; max-width: 27em; margin-top: 14px; font-size: clamp(19px, 1.75vw, 22px); line-height: 1.42; }
 .role { grid-area: role; align-self: end; padding-top: 14px; font-size: 16px; color: #595959; }
+.role span { display: block; margin-top: 6px; }
 .contacts { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 16px; }
 .contacts .cv { display: none; }
 .hero .contacts { grid-area: contacts; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
 
 .dark { background: #000; color: #fff; }
 .dark > .wrap { padding-block: clamp(56px, 6.6vw, 92px); }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(36px, 6vw, 88px); margin-top: 36px; }
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px clamp(36px, 6vw, 88px); margin-top: 36px; }
 .split h3 { font-size: 22px; }
 .split .year { margin-top: 6px; }
-.split p:not(.year) { margin-top: 16px; }
+.split p + p:not(.year) { margin-top: 16px; }
 .split .contacts { margin-top: 22px; }
-.limits li { display: block; padding-block: 16px; }
-.rows.limits { margin-top: 20px; font-size: inherit; }
 
 section.wrap { padding-block: clamp(56px, 6.6vw, 92px); }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(36px, 6vw, 88px); align-items: end; }
