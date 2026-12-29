@@ -39,6 +39,7 @@
 		},
 	];
 
+// Citations: Google Scholar, checked 2026-12-29. Impact factors: 2025 values (2026 release).
 const publications = [
     {
         "year": "2026",
@@ -48,6 +49,9 @@ const publications = [
 
 
         "link": "https://www.sciencedirect.com/science/article/pii/S1746809426010876",
+        "citations": 0,
+        "citedBy": "",
+        "impactFactor": 5.7,
 
     },
     {
@@ -58,6 +62,9 @@ const publications = [
 
 
         "link": "https://www.sciencedirect.com/science/article/pii/S0169260726000052",
+        "citations": 3,
+        "citedBy": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13749162886429041367",
+        "impactFactor": 6.4,
 
     },
     {
@@ -68,6 +75,9 @@ const publications = [
 
 
         "link": "https://link.springer.com/article/10.1007/s10586-024-04716-9",
+        "citations": 22,
+        "citedBy": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13203526887198718385",
+        "impactFactor": 5.5,
 
     }
 ];
@@ -183,7 +193,9 @@ const publications = [
 <section id="publications" class="wrap" aria-labelledby="publications-title">
 <div class="head"><h2 id="publications-title">Publications</h2>
 <p>My three first-author papers cover optimization, biomedical feature selection and image segmentation. I tested <a href="https://github.com/batis1/ACGRIME">ACGRIME</a> on 29 benchmark functions and its binary variant on 22 datasets.</p></div>
-<ol class="papers">{#each publications as p}<li><span class="year">{p.year}</span><div><h3><a href={p.link}>{#each p.title.split(' ') as word}<span class:nb={word.includes('-')}>{word}</span>{' '}{/each}</a></h3><p><b>M. Batis</b>{p.authors.replace('M. Batis', '')}</p></div><p class="venue">{p.venue}</p></li>{/each}</ol>
+<ol class="papers">{#each publications as p}<li><span class="year">{p.year}</span><div><h3><a href={p.link}>{#each p.title.split(' ') as word}<span class:nb={word.includes('-')}>{word}</span>{' '}{/each}</a></h3><p><b>M. Batis</b>{p.authors.replace('M. Batis', '')}</p></div><div class="journal"><p class="venue">{p.venue}</p>
+<p class="metrics"><span>Impact factor <b>{p.impactFactor}</b></span>{#if p.citations}<a href={p.citedBy}>Cited by <b>{p.citations}</b></a>{:else}<span>No citations yet</span>{/if}</p></div></li>{/each}</ol>
+<p class="source">Citations are from Google Scholar, December 2026. Impact factors are the 2025 values.</p>
 </section>
 
 <section id="projects" class="grey" aria-labelledby="projects-title"><div class="wrap">
@@ -259,14 +271,19 @@ h1 { grid-area: name; margin-top: -.12em; font-size: clamp(36px, 3.9vw, 48px); l
 section.wrap { padding-block: clamp(56px, 6.6vw, 92px); }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(36px, 6vw, 88px); align-items: end; }
 .papers { margin-top: 36px; }
-.papers li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 250px; gap: 8px 32px; padding-block: 30px; border-top: 1px solid #000; }
+.papers li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 270px; gap: 8px 32px; padding-block: 30px; border-top: 1px solid #000; }
 .papers li:last-child { border-bottom: 1px solid #000; }
 .papers .year { padding-top: 4px; }
 .papers h3 { font-size: 22px; }
 .papers h3 a, .projects h3 a { text-decoration: none; }
 .papers h3 a:hover, .projects h3 a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
 .papers div p { margin-top: 10px; font-size: 16px; }
+.papers .venue { margin-top: 0; font-size: 17px; }
 .venue { padding-top: 4px; font-family: Pagella, "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.45; }
+
+.metrics { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: 15px; }
+.papers .metrics { margin-top: 10px; font-size: 15px; }
+.source { margin-top: 18px; font-size: 14px; color: #595959; }
 
 .grey { background: #f1f1f1; }
 .grey > .wrap { padding-block: clamp(56px, 6.6vw, 92px); }
@@ -299,7 +316,7 @@ footer .contacts { margin-top: 32px; }
 @media (max-width: 900px) {
 .split, .head { grid-template-columns: minmax(0, 1fr); }
 .papers li { grid-template-columns: 60px minmax(0, 1fr); }
-.papers .venue { grid-column: 2; padding-top: 0; }
+.papers .journal { grid-column: 2; } .venue { padding-top: 0; }
 .schools { grid-template-columns: minmax(0, 1fr); }
 .pair { grid-template-columns: minmax(0, 1fr); }
 nav { gap: 12px 22px; }
@@ -315,7 +332,7 @@ h1 { align-self: center; margin: 0; font-size: clamp(30px, 10vw, 38px); line-hei
 .lead { margin-top: 0; font-size: 20px; } .role { padding-top: 0; }
 .hero .contacts { flex-flow: row wrap; gap: 12px 24px; }
 .papers li { grid-template-columns: minmax(0, 1fr); }
-.papers .venue { grid-column: 1; }
+.papers .journal { grid-column: 1; }
 .papers h3 { font-size: 20px; }
 .projects { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 .skills div { grid-template-columns: minmax(0, 1fr); }
