@@ -2,6 +2,7 @@
     import { base } from '$app/paths';
     import portrait from '$lib/assets/portrait.webp';
     import extensionShot from '$lib/assets/project-extension.webp';
+    import whskShot from '$lib/assets/project-whsk.webp';
     import toeflShot from '$lib/assets/project-toefl.webp';
     import cnnShot from '$lib/assets/project-cnn.webp';
 	const profile = {
@@ -94,9 +95,8 @@ const publications = [
 			date: "2022 – Present",
 			title: "WHSK: Interactive HSK Preparation Platform",
 			detail: "A gamified web platform for Chinese HSK preparation with interactive practice, progress tracking, and software copyright registration in China (2025SR0444242).",
-			// whsk.tech no longer resolves (checked 2026-12-29). Add the link back when the site is online.
-			link: "",
-			image: "",
+			image: whskShot,
+			link: "https://wonder-chinese-play-app.vercel.app/",
 		},
 		{
 			date: "2026 – Present",
@@ -195,8 +195,8 @@ const publications = [
 <section id="projects" class="grey" aria-labelledby="projects-title"><div class="wrap">
 <h2 id="projects-title">Projects</h2>
 <div class="projects">{#each projects as p}<article>
-<div class="shot">{#if p.image}<img src={p.image} alt="" width="960" height="600" loading="lazy" />{:else}<div class="hanzi" lang="zh" aria-hidden="true"><span>汉</span><span>语</span></div>{/if}</div>
-<h3>{#if p.link}<a href={p.link}>{p.title}</a>{:else}{p.title}{/if}</h3><p class="year">{p.date}</p><p>{p.detail}</p></article>{/each}</div>
+<div class="shot"><img src={p.image} alt="" width="960" height="600" loading="lazy" /></div>
+<h3><a href={p.link}>{p.title}</a></h3><p class="year">{p.date}</p><p>{p.detail}</p></article>{/each}</div>
 </div></section>
 
 <section id="education" class="wrap" aria-labelledby="education-title">
@@ -285,8 +285,6 @@ section.wrap { padding-block: clamp(56px, 6.6vw, 92px); }
 .shot img { position: relative; z-index: -1; }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1); transition: filter .25s; }
 article:hover .shot img, article:focus-within .shot img { filter: none; }
-.hanzi { height: 100%; display: flex; align-items: center; justify-content: center; gap: 4%; container-type: size; color: #fff; }
-.hanzi span { width: 62cqh; height: 62cqh; display: grid; place-items: center; font: 400 46cqh/1 "KaiTi", "STKaiti", "Kaiti SC", "Noto Serif CJK SC", "Songti SC", serif; border: 1px solid #8a8a8a; background: linear-gradient(#555, #555) 50% / 100% 1px no-repeat, linear-gradient(#555, #555) 50% / 1px 100% no-repeat; }
 .projects h3 { margin-top: 20px; }
 .projects .year { margin-top: 4px; }
 .projects p:last-child { margin-top: 10px; font-size: 16px; }
