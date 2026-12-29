@@ -148,16 +148,15 @@ const publications = [
 </svelte:head>
 <a class="skip" href="#research">Skip to content</a>
 <nav aria-label="Main navigation" class="wrap" id="top">
-<a class="brand" href="#top">Mohammed Batis</a>
-<div><a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#education">Education</a><a class="pill" href={profile.cv}>CV PDF</a></div>
+<a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#education">Education</a><a class="pill" href={profile.cv}>CV PDF</a>
 </nav>
 <main>
 <header class="wrap hero">
-<h1>Mohammed <span>Batis</span></h1>
+<h1>{profile.name}</h1>
 <img src={portrait} alt={profile.name} width="400" height="500" fetchpriority="high" />
 <p class="lead">I study how the layout and indexing of compressed logs can speed up exact queries for debugging distributed systems.</p>
 <p class="role">{profile.subtitle}<br />{profile.location}</p>
-<p class="contacts"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.scholar}>Google Scholar</a><a href={profile.github}>GitHub</a><a href={profile.x}>X @m__batis</a></p>
+<p class="contacts"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.scholar}>Google Scholar</a><a href={profile.github}>GitHub</a><a href={profile.x}>X @m__batis</a><a class="cv" href={profile.cv}>CV PDF</a></p>
 </header>
 
 <section id="research" class="grey" aria-labelledby="research-title"><div class="wrap">
@@ -221,7 +220,7 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 h1, h2, h3, .lead, .mail { font-family: Pagella, "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; text-wrap: balance; }
-h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -.015em; }
+h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.1; letter-spacing: -.015em; }
 h3 { font-size: 22px; line-height: 1.28; }
 p { text-wrap: pretty; }
 .wrap { width: min(1200px, 100% - clamp(40px, 9vw, 128px)); margin-inline: auto; }
@@ -231,27 +230,26 @@ p { text-wrap: pretty; }
 .year { font-size: 15px; }
 .nb { white-space: nowrap; }
 
-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 22px; font-size: 16px; }
-nav div { display: flex; align-items: center; gap: 30px; }
+nav { display: flex; align-items: center; gap: 12px 30px; padding-block: 22px; font-size: 16px; }
 nav a { text-decoration: none; }
 nav a:not(.pill):hover { text-decoration: underline; }
-.brand { font-weight: 700; }
+nav .pill { margin-left: auto; }
 .pill { display: inline-block; padding: 10px 20px; border: 1.5px solid #000; border-radius: 99px; background: #000; color: #fff; font-weight: 600; text-decoration: none; }
 .pill:hover { background: #fff; color: #000; }
 
-.hero { display: grid; grid-template: "name name name" auto "photo lead contacts" auto "photo role contacts" 1fr / 136px minmax(0, 1fr) auto; column-gap: clamp(28px, 3.4vw, 48px); padding-block: clamp(20px, 3vw, 40px) clamp(56px, 6vw, 80px); }
-h1 { grid-area: name; margin-left: -.04em; font-size: clamp(56px, 11.2vw, 148px); line-height: .95; letter-spacing: -.035em; white-space: nowrap; }
+.hero { display: grid; grid-template: "photo name contacts" auto "photo lead contacts" auto "photo role contacts" 1fr / 168px minmax(0, 1fr) auto; column-gap: clamp(28px, 3.4vw, 48px); padding-block: clamp(28px, 3.6vw, 48px) clamp(56px, 6vw, 80px); }
+h1 { grid-area: name; margin-top: -.12em; font-size: clamp(36px, 3.9vw, 48px); line-height: 1.1; letter-spacing: -.015em; }
 .hero img { grid-area: photo; width: 100%; }
-.lead { grid-area: lead; max-width: 25em; font-size: clamp(20px, 2vw, 26px); line-height: 1.38; margin-top: -.25em; }
+.lead { grid-area: lead; max-width: 27em; margin-top: 14px; font-size: clamp(19px, 1.75vw, 22px); line-height: 1.42; }
 .role { grid-area: role; align-self: end; padding-top: 14px; font-size: 16px; color: #595959; }
 .contacts { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 16px; }
+.contacts .cv { display: none; }
 .hero .contacts { grid-area: contacts; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
-.hero h1 { margin-bottom: clamp(28px, 3.6vw, 48px); }
 
 .dark { background: #000; color: #fff; }
 .dark > .wrap { padding-block: clamp(56px, 6.6vw, 92px); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(36px, 6vw, 88px); margin-top: 36px; }
-.split h3 { font-size: 24px; }
+.split h3 { font-size: 22px; }
 .split .year { margin-top: 6px; }
 .split p:not(.year) { margin-top: 16px; }
 .split .contacts { margin-top: 22px; }
@@ -260,11 +258,11 @@ h1 { grid-area: name; margin-left: -.04em; font-size: clamp(56px, 11.2vw, 148px)
 
 section.wrap { padding-block: clamp(56px, 6.6vw, 92px); }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(36px, 6vw, 88px); align-items: end; }
-.papers { margin-top: 48px; }
+.papers { margin-top: 36px; }
 .papers li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 250px; gap: 8px 32px; padding-block: 30px; border-top: 1px solid #000; }
 .papers li:last-child { border-bottom: 1px solid #000; }
 .papers .year { padding-top: 4px; }
-.papers h3 { font-size: 25px; }
+.papers h3 { font-size: 22px; }
 .papers h3 a, .projects h3 a { text-decoration: none; }
 .papers h3 a:hover, .projects h3 a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
 .papers div p { margin-top: 10px; font-size: 16px; }
@@ -272,30 +270,29 @@ section.wrap { padding-block: clamp(56px, 6.6vw, 92px); }
 
 .grey { background: #f1f1f1; }
 .grey > .wrap { padding-block: clamp(56px, 6.6vw, 92px); }
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(28px, 4vw, 56px); margin-top: 48px; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(28px, 4vw, 56px); margin-top: 36px; }
 .shot { isolation: isolate; overflow: hidden; background: #000; aspect-ratio: 8 / 5; outline: 1px solid #c4c4c4; outline-offset: -1px; }
 .shot img { position: relative; z-index: -1; }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1); transition: filter .25s; }
 article:hover .shot img, article:focus-within .shot img { filter: none; }
 .hanzi { height: 100%; display: flex; align-items: center; justify-content: center; gap: 4%; container-type: size; color: #fff; }
 .hanzi span { width: 62cqh; height: 62cqh; display: grid; place-items: center; font: 400 46cqh/1 "KaiTi", "STKaiti", "Kaiti SC", "Noto Serif CJK SC", "Songti SC", serif; border: 1px solid #8a8a8a; background: linear-gradient(#555, #555) 50% / 100% 1px no-repeat, linear-gradient(#555, #555) 50% / 1px 100% no-repeat; }
-.projects h3 { margin-top: 22px; font-size: 24px; }
+.projects h3 { margin-top: 20px; }
 .projects .year { margin-top: 4px; }
 .projects p:last-child { margin-top: 10px; font-size: 16px; }
 
-.schools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 56px); margin-top: 48px; }
+.schools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 56px); margin-top: 36px; }
 .schools li { padding-top: 20px; border-top: 4px solid #000; }
 .schools h3 { margin: 10px 0 12px; }
 .schools p { font-size: 16px; }
 .schools .soft { margin-top: 12px; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px clamp(36px, 6vw, 88px); padding-bottom: clamp(56px, 6.6vw, 92px); }
-.pair h2 { font-size: clamp(28px, 3vw, 36px); }
 .rows, .skills { margin-top: 24px; font-size: 16px; }
 .rows li { display: flex; justify-content: space-between; gap: 24px; padding-block: 13px; border-top: 1px solid #c4c4c4; }
 .rows .year { flex-shrink: 0; }
 .skills div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 20px; padding-block: 13px; border-top: 1px solid #c4c4c4; }
 .skills dt { font-weight: 700; }
-.mail { font-size: clamp(27px, 4.2vw, 52px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; overflow-wrap: anywhere; }
+.mail { font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; overflow-wrap: anywhere; }
 .mail:hover { text-decoration: underline; }
 footer .contacts { margin-top: 32px; }
 
@@ -305,24 +302,21 @@ footer .contacts { margin-top: 32px; }
 .papers .venue { grid-column: 2; padding-top: 0; }
 .schools { grid-template-columns: minmax(0, 1fr); }
 .pair { grid-template-columns: minmax(0, 1fr); }
-nav div { gap: 20px; }
+nav { gap: 12px 22px; }
 }
 @media (max-width: 680px) {
 :global(body) { font-size: 16px; }
-nav { display: grid; grid-template-columns: repeat(4, auto); gap: 8px 0; padding-block: 16px; font-size: 15px; }
-nav div { display: contents; }
-nav .brand { grid-column: 1 / 4; font-size: 16px; }
-nav .pill { order: 1; justify-self: end; padding: 8px 14px; }
-nav div a:not(.pill) { order: 2; padding-block: 10px; }
-nav div a:nth-child(4) { justify-self: end; }
-.hero { grid-template: "name name" auto "photo role" auto "lead lead" auto "contacts contacts" auto / 88px minmax(0, 1fr); gap: 24px 18px; }
-.hero h1 { margin-bottom: 4px; font-size: clamp(52px, 17vw, 96px); }
-h1 span { display: block; }
-.lead { margin-top: 0; } .role { padding-top: 0; }
+nav { gap: 0; justify-content: space-between; padding-block: 8px; font-size: 15px; }
+nav a:not(.pill) { padding-block: 12px; }
+nav .pill { display: none; }
+.contacts .cv { display: inline; }
+.hero { grid-template: "photo name" auto "lead lead" auto "role role" auto "contacts contacts" auto / 88px minmax(0, 1fr); gap: 20px 18px; padding-top: 20px; }
+h1 { align-self: center; margin: 0; font-size: clamp(30px, 10vw, 38px); line-height: 1.05; }
+.lead { margin-top: 0; font-size: 20px; } .role { padding-top: 0; }
 .hero .contacts { flex-flow: row wrap; gap: 12px 24px; }
 .papers li { grid-template-columns: minmax(0, 1fr); }
 .papers .venue { grid-column: 1; }
-.papers h3 { font-size: 21px; }
+.papers h3 { font-size: 20px; }
 .projects { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 .skills div { grid-template-columns: minmax(0, 1fr); }
 }
