@@ -11,7 +11,7 @@
 		location: "M.Eng. in Computer Science and Technology, Wenzhou University",
 		email: "Batis2019@gmail.com",
 		x: "https://x.com/m__batis",
-		cv: `${base}/mainCV.pdf?v=bw-20261229`,
+		cv: `${base}/mainCV.pdf?v=bw-20261229b`,
 		github: "https://github.com/batis1",
 		scholar: "https://scholar.google.com/citations?user=7lz2lbUAAAAJ&hl=en",
 	};
