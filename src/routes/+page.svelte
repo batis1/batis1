@@ -174,7 +174,7 @@ const publications = [
 <div class="split">
 <div>
 <h3>ECO: Event Count Optimizer for Compressed Log Archives</h3>
-<p class="year">Independent research project, 2026</p>
+<p class="year">2026</p>
 <p class="contacts"><a href="https://log-eco.vercel.app/">Project website</a><a href="https://github.com/batis1/ECO">Source code</a></p>
 </div>
 <div>
